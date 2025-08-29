@@ -3,12 +3,14 @@ import toast from 'react-hot-toast';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { openCollection, importCollection } from 'providers/ReduxStore/slices/collections/actions';
-import { IconBrandGithub, IconPlus, IconDownload, IconFolders, IconSpeakerphone, IconBook } from '@tabler/icons';
+import { IconBrandGithub, IconPlus, IconDownload, IconFolders, IconSpeakerphone, IconBook, IconUsers, IconRefresh } from '@tabler/icons';
+import teamCollectionService from '../../services/teamCollections';
 
 import Bruno from 'components/Bruno';
 import CreateCollection from 'components/Sidebar/CreateCollection';
 import ImportCollection from 'components/Sidebar/ImportCollection';
 import ImportCollectionLocation from 'components/Sidebar/ImportCollectionLocation';
+import TeamCollection from 'components/Sidebar/TeamCollection';
 import StyledWrapper from './StyledWrapper';
 
 const Welcome = () => {
@@ -18,6 +20,7 @@ const Welcome = () => {
   const [createCollectionModalOpen, setCreateCollectionModalOpen] = useState(false);
   const [importCollectionModalOpen, setImportCollectionModalOpen] = useState(false);
   const [importCollectionLocationModalOpen, setImportCollectionLocationModalOpen] = useState(false);
+  const [teamCollectionModalOpen, setTeamCollectionModalOpen] = useState(false);
 
   const handleOpenCollection = () => {
     dispatch(openCollection()).catch((err) => console.log(err) && toast.error(t('WELCOME.COLLECTION_OPEN_ERROR')));
@@ -43,9 +46,53 @@ const Welcome = () => {
       });
   };
 
+  const handleTeamCollection = async (teamConfig) => {
+    try {
+      console.log('Team config:', teamConfig);
+      
+      // Show loading toast
+      const loadingToast = toast.loading('Connecting to team collections...');
+      
+      // Connect using the service
+      await teamCollectionService.connect(teamConfig);
+      
+      // Dismiss loading and show success
+      toast.dismiss(loadingToast);
+      toast.success('🎉 Successfully connected to team collections!');
+      
+      // Close modal
+      setTeamCollectionModalOpen(false);
+      
+    } catch (error) {
+      toast.error(`Connection failed: ${error.message}`);
+      console.error('Team collection connection error:', error);
+    }
+  };
+
+  const handleTestSync = async () => {
+    try {
+      const status = teamCollectionService.getStatus();
+      if (!status?.connected) {
+        toast.error('Please connect to team collections first');
+        return;
+      }
+
+      const loadingToast = toast.loading('Testing team sync...');
+      
+      // Trigger manual sync
+      await teamCollectionService.syncCollections();
+      
+      toast.dismiss(loadingToast);
+      toast.success('🔄 Team sync completed successfully!');
+      
+    } catch (error) {
+      toast.error(`Sync failed: ${error.message}`);
+      console.error('Team sync error:', error);
+    }
+  };
+
   return (
-    <StyledWrapper className="pb-4 px-6 mt-6">
-      {createCollectionModalOpen ? <CreateCollection onClose={() => setCreateCollectionModalOpen(false)} /> : null}
+    <StyledWrapper className="pb-4 px-6 mt-6">{createCollectionModalOpen ? <CreateCollection onClose={() => setCreateCollectionModalOpen(false)} /> : null}
       {importCollectionModalOpen ? (
         <ImportCollection onClose={() => setImportCollectionModalOpen(false)} handleSubmit={handleImportCollection} />
       ) : null}
@@ -54,6 +101,12 @@ const Welcome = () => {
           collectionName={importedCollection.name}
           onClose={() => setImportCollectionLocationModalOpen(false)}
           handleSubmit={handleImportCollectionLocation}
+        />
+      ) : null}
+      {teamCollectionModalOpen ? (
+        <TeamCollection
+          onClose={() => setTeamCollectionModalOpen(false)}
+          handleSubmit={handleTeamCollection}
         />
       ) : null}
 
@@ -89,6 +142,28 @@ const Welcome = () => {
           <IconDownload aria-hidden size={18} strokeWidth={2} />
           <span className="label ml-2" id="import-collection">
             {t('WELCOME.IMPORT_COLLECTION')}
+          </span>
+        </button>
+
+        <button
+          className="flex items-center ml-6"
+          onClick={() => setTeamCollectionModalOpen(true)}
+          aria-label="Connect to Team Collections"
+        >
+          <IconUsers aria-hidden size={18} strokeWidth={2} />
+          <span className="label ml-2" id="team-collection">
+            Team Collections
+          </span>
+        </button>
+
+        <button
+          className="flex items-center ml-6"
+          onClick={handleTestSync}
+          aria-label="Test Team Sync"
+        >
+          <IconRefresh aria-hidden size={18} strokeWidth={2} />
+          <span className="label ml-2" id="test-sync">
+            Test Team Sync
           </span>
         </button>
       </div>

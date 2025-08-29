@@ -28,6 +28,7 @@ const registerNetworkIpc = require('./ipc/network');
 const registerCollectionsIpc = require('./ipc/collection');
 const registerFilesystemIpc = require('./ipc/filesystem');
 const registerPreferencesIpc = require('./ipc/preferences');
+const registerTeamCollectionIpc = require('./ipc/teamCollections');
 const collectionWatcher = require('./app/collection-watcher');
 const { loadWindowState, saveBounds, saveMaximized } = require('./utils/window');
 const registerNotificationsIpc = require('./ipc/notifications');
@@ -41,7 +42,7 @@ const lastOpenedCollections = new LastOpenedCollections();
 // Reference: https://content-security-policy.com/
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "connect-src 'self' https://*.posthog.com",
+  "connect-src 'self' https://*.posthog.com http://localhost:4000 http://127.0.0.1:4000",
   "font-src 'self' https: data:;",
   "frame-src data:",
   // this has been commented out to make oauth2 work
@@ -204,6 +205,7 @@ app.on('ready', async () => {
   registerNetworkIpc(mainWindow);
   registerGlobalEnvironmentsIpc(mainWindow);
   registerCollectionsIpc(mainWindow, collectionWatcher, lastOpenedCollections);
+  registerTeamCollectionIpc(mainWindow, collectionWatcher, lastOpenedCollections);
   registerPreferencesIpc(mainWindow, collectionWatcher, lastOpenedCollections);
   registerNotificationsIpc(mainWindow, collectionWatcher);
   registerFilesystemIpc(mainWindow);

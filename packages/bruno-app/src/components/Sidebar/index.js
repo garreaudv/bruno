@@ -1,5 +1,7 @@
 import TitleBar from './TitleBar';
 import Collections from './Collections';
+import TeamCollectionStatus from './TeamCollectionStatus';
+import TeamCollections from './TeamCollections';
 import StyledWrapper from './StyledWrapper';
 import { useApp } from 'providers/App';
 
@@ -78,6 +80,8 @@ const Sidebar = () => {
           <div className="flex flex-col w-full" style={{ width: asideWidth }}>
             <div className="flex flex-col flex-grow">
               <TitleBar />
+              <TeamCollectionStatus />
+              <TeamCollections />
               <Collections />
             </div>
           </div>

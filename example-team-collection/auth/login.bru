@@ -1,0 +1,49 @@
+meta {
+  name: User Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  X-Team: {{teamName}}
+}
+
+body:json {
+  {
+    "email": "{{userEmail}}",
+    "password": "{{userPassword}}"
+  }
+}
+
+tests {
+  test("should return 200 OK", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("should have access token", function() {
+    expect(res.getBody().access_token).to.be.a('string');
+    expect(res.getBody().access_token.length).to.be.greaterThan(10);
+  });
+  
+  test("should have user data", function() {
+    expect(res.getBody().user).to.be.an('object');
+    expect(res.getBody().user.id).to.be.a('number');
+  });
+}
+
+script:post-response {
+  // Save auth token for subsequent requests
+  if (res.getBody().access_token) {
+    bru.setVar("authToken", res.getBody().access_token);
+    bru.setVar("userId", res.getBody().user.id);
+    
+    console.log("🔐 Auth token saved:", res.getBody().access_token.substring(0, 10) + "...");
+  }
+}

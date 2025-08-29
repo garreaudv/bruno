@@ -38,6 +38,21 @@ export const AppProvider = (props) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Initialize team collections service
+  useEffect(() => {
+    const initializeTeamCollections = async () => {
+      try {
+        const { teamCollectionService } = await import('../../services/teamCollections');
+        await teamCollectionService.initializeTeamCollections();
+      } catch (error) {
+        console.error('❌ [AppProvider] Error initializing team collections:', error);
+      }
+    };
+
+    // Initialize after a short delay to ensure app is fully loaded
+    setTimeout(initializeTeamCollections, 2000);
+  }, []);
+
   return (
     <AppContext.Provider {...props} value={{ version }}>
       <StyledWrapper>

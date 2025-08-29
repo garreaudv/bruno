@@ -1,0 +1,12 @@
+{
+  "version": "1",
+  "name": "Team API Collections",
+  "type": "collection",
+  "ignore": ["node_modules", ".git", "*.log"],
+  "team": {
+    "enabled": true,
+    "syncMode": "auto",
+    "syncInterval": 300,
+    "lastSync": null
+  }
+}

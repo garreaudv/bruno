@@ -1,0 +1,51 @@
+meta {
+  name: Get All Users
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/users
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{authToken}}
+}
+
+headers {
+  X-Team: {{teamName}}
+  X-Request-ID: {{$timestamp}}
+}
+
+params:query {
+  page: 1
+  limit: 10
+  sort: created_at
+  order: desc
+}
+
+tests {
+  test("should return 200 OK", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("should return users array", function() {
+    expect(res.getBody().data).to.be.an('array');
+  });
+  
+  test("should have pagination", function() {
+    expect(res.getBody().pagination).to.be.an('object');
+    expect(res.getBody().pagination.total).to.be.a('number');
+  });
+}
+
+script:pre-request {
+  // Auto-refresh token if needed
+  if (!bru.getVar("authToken")) {
+    throw new Error("No auth token found. Please login first.");
+  }
+  
+  console.log("📝 Fetching users with auth token");
+}
