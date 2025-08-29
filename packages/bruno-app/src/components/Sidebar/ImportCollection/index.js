@@ -112,7 +112,7 @@ const ImportCollection = ({ onClose, handleSubmit }) => {
           <div className="flex flex-col">
             <h3 className="text-sm">Select the type of your existing collection :</h3>
             <div className="mt-4 grid grid-rows-2 grid-flow-col gap-2">
-              <CollectionButton onClick={handleImportBrunoCollection}>Bruno Collection</CollectionButton>
+              <CollectionButton onClick={handleImportBrunoCollection}>Millaman Collection</CollectionButton>
               <CollectionButton onClick={handleImportPostmanCollection}>Postman Collection</CollectionButton>
               <CollectionButton onClick={handleImportInsomniaCollection}>Insomnia Collection</CollectionButton>
               <CollectionButton onClick={handleImportOpenapiCollection}>OpenAPI V3 Spec</CollectionButton>

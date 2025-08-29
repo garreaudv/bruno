@@ -62,8 +62,8 @@ const ShareCollection = ({ onClose, collectionUid }) => {
               {isCollectionLoading ? <IconLoader2 size={28} className="animate-spin" /> : <Bruno width={28} />}
             </div>
             <div className="flex-1">
-              <div className="font-medium">Bruno Collection</div>
-              <div className="text-xs">{isCollectionLoading ? 'Loading collection...' : 'Export in Bruno format'}</div>
+              <div className="font-medium">Millaman Collection</div>
+              <div className="text-xs">{isCollectionLoading ? 'Loading collection...' : 'Export in Millaman format'}</div>
             </div>
           </div>
 

@@ -3,7 +3,7 @@
  * The keys passed can have dot notation too.
  *
  * Ex: interpolate('Hello, my name is ${user.name} and I am ${user.age} years old', {
- *  "user.name": "Bruno",
+ *  "user.name": "Millaman",
  *  "user": {
  *   "age": 4
  *  }

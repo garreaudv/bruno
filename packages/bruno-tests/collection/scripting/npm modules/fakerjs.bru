@@ -12,7 +12,7 @@ post {
 
 body:json {
   {
-    "hello": "bruno"
+    "hello": "Millaman"
   }
 }
 
@@ -38,7 +38,7 @@ tests {
       return uuidRegex.test(inputString);
     };
     
-    expect(data.hello).to.equal("bruno");
+    expect(data.hello).to.equal("Millaman");
     expect(isUUID(data.uuid)).to.be.true;
   });
   

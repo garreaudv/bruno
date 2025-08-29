@@ -21,7 +21,7 @@ auth:bearer {
 
 body:json {
   {
-    "hello": "bruno"
+    "hello": "Millaman"
   }
 }
 
@@ -33,7 +33,7 @@ tests {
   test("res.getBody()", function() {
     const data = res.getBody();
     expect(data).to.eql({
-      "hello": "bruno"
+      "hello": "Millaman"
     });
   });
   

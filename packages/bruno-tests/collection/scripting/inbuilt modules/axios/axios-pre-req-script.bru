@@ -15,7 +15,7 @@ script:pre-request {
   
   const url = "https://testbench-sanity.usebruno.com/api/echo/json";
   const response = await axios.post(url, {
-    "hello": "bruno"
+    "hello": "Millaman"
   });
   
   req.setHeader('Content-Type', 'application/json');
@@ -28,7 +28,7 @@ tests {
   test("req.getBody()", function() {
     const data = res.getBody();
     expect(data).to.eql({
-      "hello": "bruno"
+      "hello": "Millaman"
     });
   });
   

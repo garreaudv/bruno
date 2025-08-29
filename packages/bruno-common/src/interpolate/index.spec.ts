@@ -366,7 +366,7 @@ describe('interpolate - object handling', () => {
 
     const result = interpolate(inputString, inputObject);
 
-    expect(result).toBe('User: {"name":"Bruno","age":4}');
+    expect(result).toBe('User: {"name":"Millaman","age":4}');
   });
 
   it('should stringify simple objects (dot notation)', () => {
@@ -377,7 +377,7 @@ describe('interpolate - object handling', () => {
 
     const result = interpolate(inputString, inputObject);
 
-    expect(result).toBe('User: {"name":"Bruno","age":4}');
+    expect(result).toBe('User: {"name":"Millaman","age":4}');
   });
 
   it('should stringify nested objects', () => {
@@ -395,7 +395,7 @@ describe('interpolate - object handling', () => {
 
     const result = interpolate(inputString, inputObject);
 
-    expect(result).toBe('User: {"name":"Bruno","age":4,"preferences":{"food":["egg","meat"],"toys":{"favorite":"ball"}}}');
+    expect(result).toBe('User: {"name":"Millaman","age":4,"preferences":{"food":["egg","meat"],"toys":{"favorite":"ball"}}}');
   });
 
   it('should stringify arrays', () => {
@@ -432,7 +432,7 @@ describe('interpolate - object handling', () => {
 
     const result = interpolate(inputString, inputObject);
 
-    expect(result).toBe('User: {"name":"Bruno","message":"Hello there!"}');
+    expect(result).toBe('User: {"name":"Millaman","message":"Hello there!"}');
   });
 
   it('should handle objects within arrays', () => {

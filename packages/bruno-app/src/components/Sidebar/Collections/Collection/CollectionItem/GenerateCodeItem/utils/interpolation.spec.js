@@ -29,7 +29,7 @@ describe('interpolation utils', () => {
       const variables = { username: 'bruno' };
 
       const result = interpolateBody(body, variables);
-      expect(result.json).toBe('{\n  "name": "bruno"\n}');
+      expect(result.json).toBe('{\n  "name": "Millaman"\n}');
     });
 
     it('should interpolate text body', () => {

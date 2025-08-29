@@ -60,7 +60,7 @@ const ImportCollectionLocation = ({ onClose, handleSubmit, collectionName }) => 
               Location
               <Help>
                 <p>
-                  Bruno stores your collections on your computer's filesystem.
+                  Millaman stores your collections on your computer's filesystem.
                 </p>
                 <p className="mt-2">
                   Choose the location where you want to store this collection.

@@ -21,7 +21,7 @@ auth:bearer {
 
 body:json {
   {
-    "hello": "bruno"
+    "hello": "Millaman"
   }
 }
 
@@ -31,7 +31,7 @@ assert {
 
 script:pre-request {
   req.setBody({
-    "bruno": "is awesome"
+    "Millaman": "is awesome"
   });
 }
 
@@ -39,7 +39,7 @@ tests {
   test("req.setBody()", function() {
     const data = res.getBody();
     expect(data).to.eql({
-      "bruno": "is awesome"
+      "Millaman": "is awesome"
     });
   });
   
